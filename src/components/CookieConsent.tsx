@@ -7,7 +7,6 @@ type Preferences = { analytics: boolean; advertising: boolean };
 
 const STORAGE_KEY = "resolve-us-optional-cookies-v1";
 const GA4_ID = "G-K82JB039DQ";
-const ADS_ID = "AW-18376694937";
 
 declare global {
   interface Window {
@@ -23,7 +22,7 @@ export default function CookieConsent() {
   const [enableGoogleTag, setEnableGoogleTag] = useState(false);
   const [useStandardTagFallback, setUseStandardTagFallback] = useState(false);
   const initializedGoogle = useRef(false);
-  const configuredMeasurement = useRef({ analytics: false, advertising: false });
+  const configuredMeasurement = useRef(false);
 
   useEffect(() => {
     try {
@@ -63,13 +62,12 @@ export default function CookieConsent() {
         window.gtag("js", new Date());
         initializedGoogle.current = true;
       }
-      if (choice.analytics && !configuredMeasurement.current.analytics) {
+      // Resolve Web is a shared Google tag with verified destinations
+      // G-K82JB039DQ and AW-16666903768. Configure it once, and let its
+      // linked destinations use the independent consent signals above.
+      if (!configuredMeasurement.current) {
         window.gtag("config", GA4_ID);
-        configuredMeasurement.current.analytics = true;
-      }
-      if (choice.advertising && !configuredMeasurement.current.advertising) {
-        window.gtag("config", ADS_ID);
-        configuredMeasurement.current.advertising = true;
+        configuredMeasurement.current = true;
       }
       setEnableGoogleTag(true);
     } else {

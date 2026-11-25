@@ -72,3 +72,12 @@ test('gateway rejects incorrect script content type so the loader can fall back'
     assert.equal(result.status, 502);
   } finally { global.fetch = originalFetch; }
 });
+
+test('website configures the shared Google tag once without the retired Ads tag', () => {
+  const source = fs.readFileSync('src/components/CookieConsent.tsx', 'utf8');
+  assert.doesNotMatch(source, /AW-18376694937/);
+  assert.match(source, /AW-16666903768/);
+  assert.equal((source.match(/window\.gtag\("config",/g) || []).length, 1);
+  assert.match(source, /window\.gtag\("config", GA4_ID\)/);
+  assert.match(source, /ad_storage: choice\.advertising \? "granted" : "denied"/);
+});

@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
   const page = typeof body.page === "string" && /^\/[a-z0-9/-]{0,60}$/.test(body.page) ? body.page : "/";
   const links = getChatLinks(message, page);
   if (!process.env.OPENAI_API_KEY) {
-    return errorResponse("The AI guide is temporarily unavailable. Please use our contact form or call +1 (833) 216-2311.", 503);
+    return errorResponse("The AI guide is temporarily unavailable. Please use our contact form or call +1 (866) 252-1325.", 503);
   }
 
   try {

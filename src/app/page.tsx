@@ -45,8 +45,8 @@ export default function Home() {
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-700">
               <span className="font-semibold">Prefer to call?</span>
-              <a href="tel:+18332162311" className="font-bold text-[#0C7974] underline underline-offset-2 hover:text-[#096761]">+1 (833) 216-2311</a>
-              <span className="text-xs text-slate-600">International: +18332162311</span>
+              <a href="tel:+18662521325" className="font-bold text-[#0C7974] underline underline-offset-2 hover:text-[#096761]">+1 (866) 252-1325</a>
+              <span className="text-xs text-slate-600">International: +18662521325</span>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-slate-800 sm:gap-x-9">
               <span className="inline-flex items-center gap-2"><CheckCircle2 className="text-[#0C7974]" size={21} aria-hidden="true" /> Practical Guidance</span>

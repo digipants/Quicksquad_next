@@ -423,3 +423,16 @@ test('new phone number and public brand presentation are consistent', () => {
   const faq = fs.readFileSync('src/app/faq-page/page.tsx', 'utf8');
   assert.match(faq, /does not accept or record payments/);
 });
+
+
+test('header phone number is visible without a desktop breakpoint or an open menu', () => {
+  const header = fs.readFileSync('src/components/SiteHeader.tsx', 'utf8');
+  const phoneLinks = [...header.matchAll(/<a href="tel:\+18662521325" className="([^"]+)"/g)];
+  assert.equal(phoneLinks.length, 1);
+  assert.match(phoneLinks[0][1], /(?:^|\s)inline-flex(?:\s|$)/);
+  assert.doesNotMatch(phoneLinks[0][1], /(?:^|\s)(?:\S+:)?hidden(?:\s|$)/);
+  assert.match(phoneLinks[0][1], /whitespace-nowrap/);
+  assert.match(phoneLinks[0][1], /min-h-11/);
+  assert.ok(phoneLinks[0].index < header.indexOf('{open && ('));
+  assert.match(header, /Open navigation menu/);
+});

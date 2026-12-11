@@ -436,3 +436,20 @@ test('header phone number is visible without a desktop breakpoint or an open men
   assert.ok(phoneLinks[0].index < header.indexOf('{open && ('));
   assert.match(header, /Open navigation menu/);
 });
+
+
+test('homepage prioritizes phone calls alongside consultation and retains topic navigation', () => {
+  const home = fs.readFileSync('src/app/page.tsx', 'utf8');
+  const hero = home.slice(home.indexOf('<section'), home.indexOf('</section>'));
+  const phone = hero.match(/<a href="tel:\+18662521325" className="([^"]+)"/);
+  assert.ok(phone, 'Hero has an actionable phone button');
+  assert.match(phone[1], /min-h-14/);
+  assert.match(phone[1], /whitespace-nowrap/);
+  assert.match(hero, /<PhoneCall[^>]*\/> \+1 \(866\) 252-1325/);
+  assert.match(hero, /href="\/contact#consultation-form"/);
+  assert.match(hero, /sm:flex-wrap/);
+  assert.match(hero, /Not sure where to start\?/);
+  assert.match(hero, /href="#categories"[^>]*>Browse Help Topics/);
+  assert.doesNotMatch(hero, /Prefer to call\?/);
+  assert.match(home, /International: \+18662521325/);
+});

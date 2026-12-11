@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BriefcaseBusiness, Building2, CheckCircle2, HeartPulse, Landmark, Laptop, Plane, ShieldCheck, ShoppingBag, UserRoundCog, WalletCards } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Building2, CheckCircle2, HeartPulse, Landmark, Laptop, PhoneCall, Plane, ShieldCheck, ShoppingBag, UserRoundCog, WalletCards } from "lucide-react";
 import services from "./pages/services.js";
 import PricingCards from "@/components/PricingCards";
 
@@ -39,14 +39,13 @@ export default function Home() {
             <p className="mt-5 max-w-[570px] text-lg leading-[1.55] text-slate-700 sm:text-xl">
               ResolveUS provides practical guidance and consultation for your everyday needs — from digital accounts and technology to travel, financial information, shopping, careers and more.
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href="/contact#consultation-form" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-[#0C7974] px-7 text-base font-bold text-white shadow-[0_8px_20px_rgba(12,121,116,.2)] transition hover:-translate-y-0.5 hover:bg-[#096761] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C7974] focus-visible:ring-offset-2 sm:text-lg">Get Consultation <ArrowRight size={21} aria-hidden="true" /></Link>
-              <Link href="#categories" className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-[#0B2540] px-7 text-base font-bold text-[#0B2540] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C7974] sm:text-lg">Browse Help Topics</Link>
+              <a href="tel:+18662521325" className="inline-flex min-h-14 items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl border border-[#0C7974] px-6 text-base font-bold text-[#0C7974] transition hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C7974] focus-visible:ring-offset-2 sm:text-lg"><PhoneCall size={20} className="shrink-0" aria-hidden="true" /> +1 (866) 252-1325</a>
             </div>
-            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-700">
-              <span className="font-semibold">Prefer to call?</span>
-              <a href="tel:+18662521325" className="font-bold text-[#0C7974] underline underline-offset-2 hover:text-[#096761]">+1 (866) 252-1325</a>
-              <span className="text-xs text-slate-600">International: +18662521325</span>
+            <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-700">
+              <span>Not sure where to start?</span>
+              <Link href="#categories" className="inline-flex items-center gap-1 rounded-sm font-bold text-[#0C7974] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C7974] focus-visible:ring-offset-2">Browse Help Topics <ArrowRight size={15} aria-hidden="true" /></Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-slate-800 sm:gap-x-9">
               <span className="inline-flex items-center gap-2"><CheckCircle2 className="text-[#0C7974]" size={21} aria-hidden="true" /> Practical Guidance</span>
@@ -141,7 +140,7 @@ export default function Home() {
 
       <section className="bg-white px-5 py-14 sm:px-8 md:px-10">
         <div className="mx-auto flex max-w-[1180px] flex-col items-start justify-between gap-5 rounded-3xl bg-[#0B2540] px-6 py-8 text-white sm:px-10 md:flex-row md:items-center">
-          <div><h2 className="text-2xl font-bold sm:text-3xl">Have a question to work through?</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-teal-100 sm:text-base">Tell us what you are looking for and choose a consultation category.</p></div>
+          <div><h2 className="text-2xl font-bold sm:text-3xl">Have a question to work through?</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-teal-100 sm:text-base">Tell us what you are looking for and choose a consultation category.</p><p className="mt-3 text-sm text-teal-100">Call us: <a href="tel:+18662521325" className="font-semibold text-white underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">+1 (866) 252-1325</a> <span className="ml-1 text-xs">International: +18662521325</span></p></div>
           <Link href="/contact#consultation-form" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-[#0C7974] transition hover:bg-teal-50">Get Consultation <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
       </section>
